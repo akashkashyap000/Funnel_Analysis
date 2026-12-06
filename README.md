@@ -19,6 +19,7 @@ An online marketplace only earns revenue on an order that reaches the customer, 
 - Source: [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle
 - 99,441 orders across 5 related tables
 - Period: 2016 to 2018
+- All amounts are in Brazilian reais (R$)
 
 ## Key findings
 
@@ -38,7 +39,7 @@ An online marketplace only earns revenue on an order that reaches the customer, 
 
 ## Recommendations
 
-1. Audit carrier performance and fix last-mile delivery, since lateness is what pulls review scores down.
+1. Audit carrier performance and fix last-mile delivery, since late orders go with much lower review scores.
 2. Set delivery SLAs with logistics partners and track them against the carrier.
 3. Tell customers early when an order is going to be late, and offer a voucher to those affected.
 4. Follow up with customers whose orders were cancelled or unavailable with a recovery offer.
@@ -48,17 +49,6 @@ An online marketplace only earns revenue on an order that reaches the customer, 
 - This is a public dataset from 2016 to 2018, so the rates may not describe the platform today.
 - The analysis shows that late delivery goes with lower review scores. It does not prove that lateness alone caused them.
 - R$269,735 is order value, not profit.
-
-## Repository structure
-
-<!-- Paste your file list here, for example:
-```
-SQL queries
-Python notebook
-Power BI file (.pbix)
-Dashboard.png
-```
--->
 
 ## Author
 
