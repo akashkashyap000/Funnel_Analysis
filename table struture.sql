@@ -19,10 +19,10 @@ CREATE TABLE payments (
     payment_value FLOAT
 );
 
--- Reviews table drop karo
-DROP TABLE reviews;
+-- Drop the old reviews table
+DROP TABLE IF EXISTS reviews;
 
--- Naya table banao extra columns ke saath
+-- Recreate it with the comment and timestamp columns
 CREATE TABLE reviews (
     review_id VARCHAR(50),
     order_id VARCHAR(50),
@@ -54,31 +54,27 @@ CREATE TABLE customers (
 );
 
 
--- Orders import
+-- Load CSVs
 COPY orders
 FROM 'D:/olist_orders_dataset.csv'
 DELIMITER ','
 CSV HEADER;
 
--- Payments import
 COPY payments
 FROM 'D:/olist_order_payments_dataset.csv'
 DELIMITER ','
 CSV HEADER;
 
--- Reviews import
 COPY reviews
 FROM 'D:/olist_order_reviews_dataset.csv'
 DELIMITER ','
 CSV HEADER;
 
--- Items import
 COPY items
 FROM 'D:/olist_order_items_dataset.csv'
 DELIMITER ','
 CSV HEADER;
 
--- Customers import
 COPY customers
 FROM 'D:/olist_customers_dataset.csv'
 DELIMITER ','
