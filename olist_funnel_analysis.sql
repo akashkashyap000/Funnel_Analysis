@@ -63,7 +63,7 @@ WITH by_type AS (
     SELECT
         payment_type,
         order_id,
-        SUM(payment_value) AS order_value
+        SUM(payment_value::numeric) AS order_value
     FROM payments
     GROUP BY payment_type, order_id
 )
@@ -83,8 +83,8 @@ ORDER BY revenue DESC;
 -- because split payments get counted as separate rows
 SELECT
     COUNT(DISTINCT order_id)                               AS orders,
-    ROUND(SUM(payment_value), 2)                           AS revenue,
-    ROUND(SUM(payment_value) / COUNT(DISTINCT order_id), 2) AS aov
+    ROUND(SUM(payment_value::numeric), 2)                           AS revenue,
+    ROUND(SUM(payment_value::numeric) / COUNT(DISTINCT order_id), 2) AS aov
 FROM payments;
 
 
@@ -102,7 +102,7 @@ ORDER BY review_score DESC;
 -- a few orders have more than one review, take the avg per order first
 -- so they don't get double weight
 WITH order_reviews AS (
-    SELECT order_id, AVG(review_score) AS score
+    SELECT order_id, AVG(review_score::numeric) AS score
     FROM reviews
     GROUP BY order_id
 ),
@@ -130,8 +130,8 @@ ORDER BY avg_score DESC;
 SELECT
     o.order_status,
     COUNT(DISTINCT o.order_id)  AS orders,
-    ROUND(SUM(p.payment_value), 2) AS gmv_lost,
-    ROUND(SUM(p.payment_value) / COUNT(DISTINCT o.order_id), 2) AS aov
+    ROUND(SUM(p.payment_value::numeric), 2) AS gmv_lost,
+    ROUND(SUM(p.payment_value::numeric) / COUNT(DISTINCT o.order_id), 2) AS aov
 FROM orders o
 JOIN payments p USING (order_id)
 WHERE o.order_status IN ('canceled', 'unavailable')
